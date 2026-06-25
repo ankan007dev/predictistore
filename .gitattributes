@@ -1,2 +1,5 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Exclude HTML files from GitHub language statistics calculation
+# This ensures GitHub classifies the repository as Python-based rather than HTML-based
+*.html linguist-detectable=false
+frontend/index.html linguist-detectable=false
+index.html linguist-detectable=false
