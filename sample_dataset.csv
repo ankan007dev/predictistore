@@ -1,0 +1,85 @@
+date,sku,item_name,units_sold,current_stock,supplier_name,supplier_email
+2026-06-01,SKU-TECH-101,Quantum Processor,22,450,TechGiant Inc.,orders@techgiant.com
+2026-06-02,SKU-TECH-101,Quantum Processor,18,450,TechGiant Inc.,orders@techgiant.com
+2026-06-03,SKU-TECH-101,Quantum Processor,25,450,TechGiant Inc.,orders@techgiant.com
+2026-06-04,SKU-TECH-101,Quantum Processor,30,450,TechGiant Inc.,orders@techgiant.com
+2026-06-05,SKU-TECH-101,Quantum Processor,28,450,TechGiant Inc.,orders@techgiant.com
+2026-06-06,SKU-TECH-101,Quantum Processor,35,450,TechGiant Inc.,orders@techgiant.com
+2026-06-07,SKU-TECH-101,Quantum Processor,40,450,TechGiant Inc.,orders@techgiant.com
+2026-06-08,SKU-TECH-101,Quantum Processor,20,450,TechGiant Inc.,orders@techgiant.com
+2026-06-09,SKU-TECH-101,Quantum Processor,22,450,TechGiant Inc.,orders@techgiant.com
+2026-06-10,SKU-TECH-101,Quantum Processor,24,450,TechGiant Inc.,orders@techgiant.com
+2026-06-11,SKU-TECH-101,Quantum Processor,29,450,TechGiant Inc.,orders@techgiant.com
+2026-06-12,SKU-TECH-101,Quantum Processor,21,450,TechGiant Inc.,orders@techgiant.com
+2026-06-13,SKU-TECH-101,Quantum Processor,38,450,TechGiant Inc.,orders@techgiant.com
+2026-06-14,SKU-TECH-101,Quantum Processor,42,450,TechGiant Inc.,orders@techgiant.com
+2026-06-01,SKU-HOME-405,Smart LED Bulb,65,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-02,SKU-HOME-405,Smart LED Bulb,60,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-03,SKU-HOME-405,Smart LED Bulb,70,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-04,SKU-HOME-405,Smart LED Bulb,72,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-05,SKU-HOME-405,Smart LED Bulb,80,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-06,SKU-HOME-405,Smart LED Bulb,95,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-07,SKU-HOME-405,Smart LED Bulb,105,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-08,SKU-HOME-405,Smart LED Bulb,62,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-09,SKU-HOME-405,Smart LED Bulb,68,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-10,SKU-HOME-405,Smart LED Bulb,75,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-11,SKU-HOME-405,Smart LED Bulb,78,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-12,SKU-HOME-405,Smart LED Bulb,65,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-13,SKU-HOME-405,Smart LED Bulb,90,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-14,SKU-HOME-405,Smart LED Bulb,110,1200,Lumina Corp.,supply@luminacorp.com
+2026-06-01,SKU-OFFC-222,Ergo Mesh Chair,15,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-02,SKU-OFFC-222,Ergo Mesh Chair,12,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-03,SKU-OFFC-222,Ergo Mesh Chair,10,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-04,SKU-OFFC-222,Ergo Mesh Chair,18,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-05,SKU-OFFC-222,Ergo Mesh Chair,20,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-06,SKU-OFFC-222,Ergo Mesh Chair,8,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-07,SKU-OFFC-222,Ergo Mesh Chair,5,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-08,SKU-OFFC-222,Ergo Mesh Chair,14,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-09,SKU-OFFC-222,Ergo Mesh Chair,16,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-10,SKU-OFFC-222,Ergo Mesh Chair,19,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-11,SKU-OFFC-222,Ergo Mesh Chair,22,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-12,SKU-OFFC-222,Ergo Mesh Chair,17,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-13,SKU-OFFC-222,Ergo Mesh Chair,9,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-14,SKU-OFFC-222,Ergo Mesh Chair,7,85,FurniMakers LLC,b2b@furnimakers.com
+2026-06-01,SKU-TECH-205,Mechanical Keyboard,35,310,TechGiant Inc.,orders@techgiant.com
+2026-06-02,SKU-TECH-205,Mechanical Keyboard,30,310,TechGiant Inc.,orders@techgiant.com
+2026-06-03,SKU-TECH-205,Mechanical Keyboard,40,310,TechGiant Inc.,orders@techgiant.com
+2026-06-04,SKU-TECH-205,Mechanical Keyboard,45,310,TechGiant Inc.,orders@techgiant.com
+2026-06-05,SKU-TECH-205,Mechanical Keyboard,50,310,TechGiant Inc.,orders@techgiant.com
+2026-06-06,SKU-TECH-205,Mechanical Keyboard,65,310,TechGiant Inc.,orders@techgiant.com
+2026-06-07,SKU-TECH-205,Mechanical Keyboard,70,310,TechGiant Inc.,orders@techgiant.com
+2026-06-08,SKU-TECH-205,Mechanical Keyboard,32,310,TechGiant Inc.,orders@techgiant.com
+2026-06-09,SKU-TECH-205,Mechanical Keyboard,38,310,TechGiant Inc.,orders@techgiant.com
+2026-06-10,SKU-TECH-205,Mechanical Keyboard,42,310,TechGiant Inc.,orders@techgiant.com
+2026-06-11,SKU-TECH-205,Mechanical Keyboard,48,310,TechGiant Inc.,orders@techgiant.com
+2026-06-12,SKU-TECH-205,Mechanical Keyboard,35,310,TechGiant Inc.,orders@techgiant.com
+2026-06-13,SKU-TECH-205,Mechanical Keyboard,60,310,TechGiant Inc.,orders@techgiant.com
+2026-06-14,SKU-TECH-205,Mechanical Keyboard,75,310,TechGiant Inc.,orders@techgiant.com
+2026-06-01,SKU-HOME-808,Robot Vacuum V2,8,40,Lumina Corp.,supply@luminacorp.com
+2026-06-02,SKU-HOME-808,Robot Vacuum V2,6,40,Lumina Corp.,supply@luminacorp.com
+2026-06-03,SKU-HOME-808,Robot Vacuum V2,10,40,Lumina Corp.,supply@luminacorp.com
+2026-06-04,SKU-HOME-808,Robot Vacuum V2,12,40,Lumina Corp.,supply@luminacorp.com
+2026-06-05,SKU-HOME-808,Robot Vacuum V2,15,40,Lumina Corp.,supply@luminacorp.com
+2026-06-06,SKU-HOME-808,Robot Vacuum V2,20,40,Lumina Corp.,supply@luminacorp.com
+2026-06-07,SKU-HOME-808,Robot Vacuum V2,25,40,Lumina Corp.,supply@luminacorp.com
+2026-06-08,SKU-HOME-808,Robot Vacuum V2,7,40,Lumina Corp.,supply@luminacorp.com
+2026-06-09,SKU-HOME-808,Robot Vacuum V2,9,40,Lumina Corp.,supply@luminacorp.com
+2026-06-10,SKU-HOME-808,Robot Vacuum V2,11,40,Lumina Corp.,supply@luminacorp.com
+2026-06-11,SKU-HOME-808,Robot Vacuum V2,14,40,Lumina Corp.,supply@luminacorp.com
+2026-06-12,SKU-HOME-808,Robot Vacuum V2,8,40,Lumina Corp.,supply@luminacorp.com
+2026-06-13,SKU-HOME-808,Robot Vacuum V2,18,40,Lumina Corp.,supply@luminacorp.com
+2026-06-14,SKU-HOME-808,Robot Vacuum V2,22,40,Lumina Corp.,supply@luminacorp.com
+2026-06-01,SKU-OUTD-300,Camping Tent 4P,5,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-02,SKU-OUTD-300,Camping Tent 4P,4,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-03,SKU-OUTD-300,Camping Tent 4P,7,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-04,SKU-OUTD-300,Camping Tent 4P,8,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-05,SKU-OUTD-300,Camping Tent 4P,15,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-06,SKU-OUTD-300,Camping Tent 4P,25,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-07,SKU-OUTD-300,Camping Tent 4P,20,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-08,SKU-OUTD-300,Camping Tent 4P,6,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-09,SKU-OUTD-300,Camping Tent 4P,5,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-10,SKU-OUTD-300,Camping Tent 4P,8,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-11,SKU-OUTD-300,Camping Tent 4P,10,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-12,SKU-OUTD-300,Camping Tent 4P,18,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-13,SKU-OUTD-300,Camping Tent 4P,28,120,TrailBlazer Gear,sales@trailblazer.com
+2026-06-14,SKU-OUTD-300,Camping Tent 4P,22,120,TrailBlazer Gear,sales@trailblazer.com

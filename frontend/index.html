@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PredictiStore Dashboard</title>
+    <meta name="description" content="AI-Powered Inventory Forecasting and Procurement">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f1115;
+            --surface-color: rgba(25, 28, 36, 0.6);
+            --surface-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #3b82f6;
+            --accent-primary-hover: #2563eb;
+            --accent-danger: #ef4444;
+            --accent-success: #10b981;
+            --font-main: 'Inter', sans-serif;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+        }
+
+        /* Sidebar */
+        aside {
+            background-color: #13161c;
+            border-right: 1px solid var(--surface-border);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand span {
+            color: var(--accent-primary);
+        }
+
+        .nav-items {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .nav-item.active {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--accent-primary);
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-speed) ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--surface-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Dashboard Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .metric-card {
+            background: var(--surface-color);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .metric-subtext {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .status-high { color: var(--accent-danger); }
+        .status-low { color: var(--accent-success); }
+
+        /* Chart Section */
+        .chart-section {
+            background: var(--surface-color);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            height: 400px;
+        }
+
+        .chart-header {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Action Panels */
+        .bottom-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .panel {
+            background: var(--surface-color);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .panel-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Forms & Inputs */
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .form-control {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--surface-border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            padding: 0.75rem 1rem;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            transition: border-color var(--transition-speed) ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+            line-height: 1.5;
+        }
+
+        /* Utility */
+        .loading {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Loader Overlay */
+        #loader-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent-primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Views */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .view-section.active {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Table */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--surface-border);
+        }
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: var(--bg-color);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .form-group label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .form-group input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--surface-border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            color: var(--text-primary);
+            font-family: var(--font-main);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+
+        /* Dropzone */
+        .dropzone {
+            border: 2px dashed var(--surface-border);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            transition: all var(--transition-speed) ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--accent-primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+        .dropzone-icon {
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+        .dropzone-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .dropzone-subtext {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .file-input {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .upload-status {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .upload-status.success {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .upload-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--accent-danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside>
+        <div class="brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            Predicti<span>Store</span>
+        </div>
+        <ul class="nav-items">
+            <li class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</li>
+            <li class="nav-item" data-view="inventory" onclick="switchView('inventory')">Inventory</li>
+            <li class="nav-item" data-view="suppliers" onclick="switchView('suppliers')">Suppliers</li>
+            <li class="nav-item" data-view="datahub" onclick="switchView('datahub')">Data Hub</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Dashboard View -->
+        <div id="view-dashboard" class="view-section active">
+            <header>
+                <div>
+                    <h1>Overview</h1>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;" id="header-sku-info">Loading product data...</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="fetchDashboardData(currentMetrics.sku)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                        Refresh
+                    </button>
+                    <button class="btn btn-primary" onclick="activateAILoop()" id="btn-activate-ai">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        Activate AI Restock
+                    </button>
+                </div>
+            </header>
+
+            <div id="dashboard-empty-state" class="empty-state" style="display: none; height: 60vh; flex-direction: column; justify-content: center; align-items: center;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1.5rem;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                <h2 style="color: var(--text-primary); font-size: 1.8rem; font-weight: 600;">Welcome to PredictiStore Engine</h2>
+                <p style="margin-top: 1rem; color: var(--text-secondary); max-width: 450px; line-height: 1.6; font-size: 1rem;">Your AI forecasting engine is ready, but your database is currently empty. To unleash the power of dynamic inventory management, please upload your historical data.</p>
+                <button class="btn btn-primary" style="margin-top: 2rem; font-size: 1.1rem; padding: 0.75rem 1.5rem;" onclick="switchView('datahub')">
+                    Go to Data Hub
+                </button>
+            </div>
+
+            <div id="dashboard-content" style="display: block;">
+                <!-- Metrics -->
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Current Stock</span>
+                    <span class="metric-value" id="val-current-stock">-</span>
+                    <span class="metric-subtext" id="val-sku-id">SKU: -</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">14-Day Demand Forecast</span>
+                    <span class="metric-value" id="val-forecast-demand">-</span>
+                    <span class="metric-subtext">Powered by LightGBM</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Projected Deficit</span>
+                    <span class="metric-value" id="val-deficit">-</span>
+                    <span class="metric-subtext">Units needed in 14 days</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Stockout Risk</span>
+                    <span class="metric-value" id="val-stockout-risk">-</span>
+                    <span class="metric-subtext" id="val-risk-subtext">Calculating...</span>
+                </div>
+            </section>
+
+            <!-- Chart -->
+            <section class="chart-section">
+                <div class="chart-header">
+                    <span class="chart-title">Demand Forecasting & Trends</span>
+                </div>
+                <div style="position: relative; height: 90%; width: 100%;">
+                    <canvas id="forecastChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Bottom Panels -->
+            <section class="bottom-panels">
+                <!-- AI Procurement Workspace (Takes full width now or we can leave it as half) -->
+                <div class="panel" style="grid-column: span 2;">
+                    <span class="panel-title">AI Procurement Workspace</span>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Generated supplier replenishment draft will appear here when AI restock is activated.</p>
+                    <textarea id="email-workspace" class="form-control" placeholder="Awaiting AI generation..."></textarea>
+                </div>
+            </section>
+            </div>
+        </div>
+
+        <!-- Inventory View -->
+        <div id="view-inventory" class="view-section">
+            <header>
+                <div>
+                    <h1>Inventory Management</h1>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">View and manage your product catalogue</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="showAddProductModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.5rem;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Add Product
+                    </button>
+                    <button class="btn btn-secondary" onclick="fetchInventoryData()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 0.5rem;"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                        Refresh
+                    </button>
+                </div>
+            </header>
+
+            <section class="panel" style="margin-bottom: 2rem;">
+                <span class="panel-title">Live Inventory Adjustment</span>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Manually update the on-shelf stock quantity for any SKU in your database.</p>
+                <div class="input-group">
+                    <input type="text" id="input-sku-update" class="form-control" placeholder="Enter SKU (e.g. SKU-TECH-101)">
+                    <input type="number" id="input-new-stock" class="form-control" placeholder="Enter physical count...">
+                    <button class="btn btn-secondary" onclick="updateStock()" id="btn-update-stock">Update Value</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Item Name</th>
+                                <th>Current Stock</th>
+                                <th>Supplier</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- Suppliers View -->
+        <div id="view-suppliers" class="view-section">
+            <header>
+                <div>
+                    <h1>Suppliers</h1>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">Manage your supplier network</p>
+                </div>
+            </header>
+            <section class="panel">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Supplier Name</th>
+                                <th>Contact Email</th>
+                                <th>Products Supplied</th>
+                            </tr>
+                        </thead>
+                        <tbody id="suppliers-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- Data Hub View -->
+        <div id="view-datahub" class="view-section">
+            <header>
+                <div>
+                    <h1>Data Hub</h1>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">Bulk upload datasets to power your forecasting engine</p>
+                </div>
+            </header>
+            <section class="panel">
+                <div class="dropzone" id="dropzone" ondrop="handleFileDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <input type="file" id="fileInput" class="file-input" accept=".csv" onchange="uploadDataset()">
+                    <svg class="dropzone-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <div class="dropzone-text">Click or drag a CSV file to upload</div>
+                    <div class="dropzone-subtext">Required columns: date, sku, item_name, units_sold, current_stock, supplier_name, supplier_email</div>
+                </div>
+                <div id="upload-status" class="upload-status"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="add-product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">Add New Product</span>
+                <button class="close-btn" onclick="hideAddProductModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>SKU</label>
+                <input type="text" id="new-sku" placeholder="e.g. SKU-1234">
+            </div>
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" id="new-item-name" placeholder="e.g. Wireless Mouse">
+            </div>
+            <div class="form-group">
+                <label>Initial Stock</label>
+                <input type="number" id="new-stock" placeholder="0">
+            </div>
+            <div class="form-group">
+                <label>Supplier Name</label>
+                <input type="text" id="new-supplier-name" placeholder="e.g. TechCorp">
+            </div>
+            <div class="form-group">
+                <label>Supplier Email</label>
+                <input type="email" id="new-supplier-email" placeholder="e.g. orders@techcorp.com">
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button class="btn btn-secondary" style="flex: 1; justify-content: center;" onclick="hideAddProductModal()">Cancel</button>
+                <button class="btn btn-primary" style="flex: 1; justify-content: center;" onclick="submitNewProduct()" id="btn-submit-product">Add Product</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = "http://localhost:8001/api";
+        let forecastChartInstance = null;
+        
+        // Global state to hold latest metrics
+        let currentMetrics = {
+            sku: null,
+            current_stock: 0,
+            forecast_demand: 0,
+            deficit: 0
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchDashboardData();
+        });
+
+        function switchView(viewName) {
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('active');
+                if (el.dataset.view === viewName) {
+                    el.classList.add('active');
+                }
+            });
+
+            // Update active view section
+            document.querySelectorAll('.view-section').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('view-' + viewName).classList.add('active');
+
+            if (viewName === 'inventory' || viewName === 'suppliers') {
+                fetchInventoryData();
+            } else if (viewName === 'dashboard') {
+                if (currentMetrics.sku) {
+                    fetchDashboardData(currentMetrics.sku);
+                } else {
+                    fetchDashboardData();
+                }
+            }
+        }
+
+        function handleFileDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('dropzone').classList.remove('dragover');
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                document.getElementById('fileInput').files = e.dataTransfer.files;
+                uploadDataset();
+            }
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('dropzone').classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('dropzone').classList.remove('dragover');
+        }
+
+        async function uploadDataset() {
+            const fileInput = document.getElementById('fileInput');
+            if (!fileInput.files || fileInput.files.length === 0) return;
+
+            const file = fileInput.files[0];
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const statusEl = document.getElementById('upload-status');
+            statusEl.className = 'upload-status';
+            statusEl.innerText = 'Uploading and analyzing dataset...';
+            statusEl.style.display = 'block';
+
+            const mainContent = document.getElementById('main-content');
+            mainContent.classList.add('loading');
+
+            try {
+                const response = await fetch(`${API_BASE}/upload-dataset`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.detail || 'Upload failed');
+                }
+
+                const data = await response.json();
+                statusEl.className = 'upload-status success';
+                statusEl.innerText = data.message;
+                
+                // Switch to inventory to see new data
+                setTimeout(() => switchView('inventory'), 2000);
+
+            } catch (error) {
+                console.error("Upload error:", error);
+                statusEl.className = 'upload-status error';
+                statusEl.innerText = error.message;
+            } finally {
+                mainContent.classList.remove('loading');
+                fileInput.value = ''; // clear input
+            }
+        }
+
+        async function fetchDashboardData(sku = null) {
+            const mainContent = document.getElementById('main-content');
+            mainContent.classList.add('loading');
+            
+            try {
+                const url = sku ? `${API_BASE}/dashboard?sku=${sku}` : `${API_BASE}/dashboard`;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Network response was not ok');
+                const data = await response.json();
+                
+                // Update State
+                currentMetrics = {
+                    sku: data.sku,
+                    current_stock: data.current_stock,
+                    forecast_demand: data.cumulative_14_day_demand,
+                    deficit: data.deficit
+                };
+
+                // Show Content, Hide Empty State
+                document.getElementById('dashboard-content').style.display = 'block';
+                document.getElementById('dashboard-empty-state').style.display = 'none';
+
+                // Update UI Metrics
+                document.getElementById('header-sku-info').innerText = `${data.item_name} | Supplier: ${data.supplier_name}`;
+                document.getElementById('val-current-stock').innerText = data.current_stock.toLocaleString();
+                document.getElementById('val-sku-id').innerText = `SKU: ${data.sku}`;
+                document.getElementById('val-forecast-demand').innerText = data.cumulative_14_day_demand.toLocaleString();
+                document.getElementById('val-deficit').innerText = data.deficit.toLocaleString();
+                
+                const riskEl = document.getElementById('val-stockout-risk');
+                riskEl.innerText = data.stockout_risk;
+                if (data.stockout_risk === 'HIGH') {
+                    riskEl.className = 'metric-value status-high';
+                    document.getElementById('val-risk-subtext').innerText = 'Immediate action required';
+                } else {
+                    riskEl.className = 'metric-value status-low';
+                    document.getElementById('val-risk-subtext').innerText = 'Stock levels healthy';
+                }
+
+                // Render Chart
+                renderChart(data);
+
+                // Update input field default
+                document.getElementById('input-new-stock').value = data.current_stock;
+                
+                // Clear workspace
+                document.getElementById('email-workspace').value = "";
+
+            } catch (error) {
+                console.error("Failed to fetch dashboard data:", error);
+                document.getElementById('dashboard-content').style.display = 'none';
+                document.getElementById('dashboard-empty-state').style.display = 'flex';
+                document.getElementById('header-sku-info').innerText = 'System awaits initialization';
+            } finally {
+                mainContent.classList.remove('loading');
+                const loader = document.getElementById('loader-overlay');
+                if (loader) {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 500);
+                }
+            }
+        }
+
+        function loadDashboardForSKU(sku) {
+            currentMetrics.sku = sku;
+            switchView('dashboard');
+        }
+
+        async function fetchInventoryData() {
+            try {
+                const response = await fetch(`${API_BASE}/inventory`);
+                if (!response.ok) throw new Error('Network response was not ok');
+                const data = await response.json();
+                
+                // Populate Inventory Table
+                const invBody = document.getElementById('inventory-table-body');
+                invBody.innerHTML = '';
+                data.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="font-family: monospace; color: var(--accent-primary);">${item.sku}</td>
+                        <td style="font-weight: 500;">${item.item_name}</td>
+                        <td>${item.current_stock.toLocaleString()}</td>
+                        <td>${item.supplier_name}</td>
+                        <td>
+                            <button class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="loadDashboardForSKU('${item.sku}')">
+                                Analyze
+                            </button>
+                        </td>
+                    `;
+                    invBody.appendChild(tr);
+                });
+
+                // Populate Suppliers Table
+                const suppliersMap = {};
+                data.forEach(item => {
+                    if (!suppliersMap[item.supplier_name]) {
+                        suppliersMap[item.supplier_name] = { email: item.supplier_email, count: 0 };
+                    }
+                    suppliersMap[item.supplier_name].count += 1;
+                });
+
+                const supBody = document.getElementById('suppliers-table-body');
+                supBody.innerHTML = '';
+                Object.keys(suppliersMap).forEach(supName => {
+                    const sup = suppliersMap[supName];
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td style="font-weight: 500;">${supName}</td>
+                        <td style="color: var(--text-secondary);">${sup.email}</td>
+                        <td>${sup.count} Product(s)</td>
+                    `;
+                    supBody.appendChild(tr);
+                });
+
+            } catch (error) {
+                console.error("Failed to fetch inventory data:", error);
+            }
+        }
+
+        function showAddProductModal() {
+            document.getElementById('add-product-modal').classList.add('active');
+        }
+
+        function hideAddProductModal() {
+            document.getElementById('add-product-modal').classList.remove('active');
+            // Clear inputs
+            document.getElementById('new-sku').value = '';
+            document.getElementById('new-item-name').value = '';
+            document.getElementById('new-stock').value = '';
+            document.getElementById('new-supplier-name').value = '';
+            document.getElementById('new-supplier-email').value = '';
+        }
+
+        async function submitNewProduct() {
+            const sku = document.getElementById('new-sku').value.trim();
+            const itemName = document.getElementById('new-item-name').value.trim();
+            const stock = parseInt(document.getElementById('new-stock').value);
+            const supplierName = document.getElementById('new-supplier-name').value.trim();
+            const supplierEmail = document.getElementById('new-supplier-email').value.trim();
+
+            if (!sku || !itemName || isNaN(stock) || !supplierName || !supplierEmail) {
+                alert("Please fill in all fields correctly.");
+                return;
+            }
+
+            const btn = document.getElementById('btn-submit-product');
+            btn.classList.add('pulse');
+            btn.innerText = 'Adding...';
+
+            try {
+                const response = await fetch(`${API_BASE}/inventory`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        sku: sku,
+                        item_name: itemName,
+                        current_stock: stock,
+                        supplier_name: supplierName,
+                        supplier_email: supplierEmail
+                    })
+                });
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.detail || 'Failed to add product');
+                }
+                
+                hideAddProductModal();
+                fetchInventoryData(); // Refresh the table
+
+            } catch (error) {
+                console.error("Error adding product:", error);
+                alert(error.message);
+            } finally {
+                btn.classList.remove('pulse');
+                btn.innerText = 'Add Product';
+            }
+        }
+
+        function renderChart(data) {
+            const ctx = document.getElementById('forecastChart').getContext('2d');
+            
+            if (forecastChartInstance) {
+                forecastChartInstance.destroy();
+            }
+
+            // Prepare datasets
+            // Historical
+            const historicalPoints = data.historical_dates.map((date, idx) => ({
+                x: date, y: data.historical_sales[idx]
+            }));
+
+            // Forecast
+            const forecastPoints = data.forecast_dates.map((date, idx) => ({
+                x: date, y: data.forecast_values[idx]
+            }));
+            
+            // Connect the lines visually by appending the last historical point to forecast
+            if (historicalPoints.length > 0 && forecastPoints.length > 0) {
+                forecastPoints.unshift(historicalPoints[historicalPoints.length - 1]);
+            }
+
+            const allLabels = [...data.historical_dates, ...data.forecast_dates];
+            // Remove duplicates for x-axis
+            const uniqueLabels = [...new Set(allLabels)];
+
+            forecastChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: uniqueLabels,
+                    datasets: [
+                        {
+                            label: 'Historical Sales',
+                            data: data.historical_sales,
+                            borderColor: 'rgba(148, 163, 184, 0.5)',
+                            backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 0
+                        },
+                        {
+                            label: 'LightGBM 14-Day Forecast',
+                            // We map the forecast values to their exact index in the label array to align correctly.
+                            data: uniqueLabels.map(label => {
+                                const fIdx = data.forecast_dates.indexOf(label);
+                                if (fIdx !== -1) return data.forecast_values[fIdx];
+                                // Check if it's the bridge point
+                                if (label === data.historical_dates[data.historical_dates.length - 1]) {
+                                    return data.historical_sales[data.historical_sales.length - 1];
+                                }
+                                return null;
+                            }),
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.15)',
+                            borderWidth: 3,
+                            borderDash: [5, 5],
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#3b82f6',
+                            pointBorderColor: '#fff',
+                            pointRadius: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#f8fafc',
+                                font: { family: "'Inter', sans-serif" }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 17, 21, 0.9)',
+                            titleFont: { family: "'Inter', sans-serif" },
+                            bodyFont: { family: "'Inter', sans-serif" },
+                            padding: 10,
+                            borderColor: 'rgba(255,255,255,0.1)',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#94a3b8',
+                                maxTicksLimit: 10
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#94a3b8'
+                            },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        async function updateStock() {
+            const skuInput = document.getElementById('input-sku-update');
+            const targetSku = skuInput.value.trim();
+            const input = document.getElementById('input-new-stock');
+            const newStockValue = parseInt(input.value);
+            const btn = document.getElementById('btn-update-stock');
+
+            if (!targetSku) {
+                alert("Please enter the SKU you want to update.");
+                return;
+            }
+
+            if (isNaN(newStockValue) || newStockValue < 0) {
+                alert("Please enter a valid stock quantity.");
+                return;
+            }
+
+            btn.classList.add('pulse');
+            btn.innerText = 'Updating...';
+
+            try {
+                const response = await fetch(`${API_BASE}/update-stock`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        sku: targetSku,
+                        new_stock: newStockValue
+                    })
+                });
+
+                if (!response.ok) throw new Error('Failed to update stock');
+                
+                // Refresh inventory table to reflect new stock
+                fetchInventoryData();
+                input.value = '';
+                skuInput.value = '';
+                
+                // If the updated SKU is currently being analyzed on the dashboard, refresh the dashboard silently
+                if (currentMetrics.sku === targetSku) {
+                    fetchDashboardData(targetSku);
+                }
+
+            } catch (error) {
+                console.error("Error updating stock:", error);
+                alert("Failed to update stock via API. Check if SKU exists.");
+            } finally {
+                btn.classList.remove('pulse');
+                btn.innerText = 'Update Value';
+            }
+        }
+
+        async function activateAILoop() {
+            const btn = document.getElementById('btn-activate-ai');
+            const workspace = document.getElementById('email-workspace');
+            
+            if (currentMetrics.deficit <= 0) {
+                workspace.value = "Stock levels are healthy. No procurement request is necessary at this time.";
+                return;
+            }
+
+            btn.classList.add('pulse');
+            workspace.value = "Initiating automated analysis...\nDrafting procurement sequence...";
+
+            try {
+                const response = await fetch(`${API_BASE}/generate-email`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        sku: currentMetrics.sku,
+                        current_stock: currentMetrics.current_stock,
+                        forecast_demand: currentMetrics.forecast_demand,
+                        deficit: currentMetrics.deficit
+                    })
+                });
+
+                if (!response.ok) throw new Error('Failed to generate email');
+                
+                const data = await response.json();
+                
+                // Simulate typing effect for premium feel
+                let i = 0;
+                workspace.value = "";
+                const text = data.email_draft;
+                
+                function typeWriter() {
+                    if (i < text.length) {
+                        workspace.value += text.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 10); // 10ms per char
+                    } else {
+                        btn.classList.remove('pulse');
+                    }
+                }
+                typeWriter();
+
+            } catch (error) {
+                console.error("Error generating email:", error);
+                workspace.value = "Error generating automated restock email. Please check backend connection.";
+                btn.classList.remove('pulse');
+            }
+        }
+
+    </script>
+</body>
+</html>
